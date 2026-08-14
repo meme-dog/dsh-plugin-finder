@@ -10,7 +10,8 @@
   - 按 star 排序，返回：插件名、star 数、最近更新时间、简介、issue 数
   - 每个结果附带可直接执行的安装命令：`dsh plugin --profile web add github:<owner>/<repo>`
 - `audit_dsh_plugin`：安装前审查仓库
-  - 下载源码到工作区沙盒 `<workspace>/.dsh-plugin-cache/<owner>__<name>/`（限 50MB，可复用）
+  - 下载源码到工作区沙盒 `<workspace>/.dsh-plugin-cache/<owner>__<name>/`（限 50MB；缓存 24h，可传 `refresh: true` 强制重下）
+  - 解压后体积守卫：超过 200MB 自动清理并报错（防压缩炸弹）
   - 检测 `dsh.bundle` 安装清单与 `cordis.patch.yml`
   - 扫描 7 类危险模式：进程执行 / 动态执行 / 密钥与环境变量 / 文件写入删除 / 网络访问 / 危险命令 / 动态导入
   - 输出入口源码摘录 + "试用 → 转正式" 安装计划（含回滚步骤）
